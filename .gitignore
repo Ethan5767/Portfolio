@@ -10,9 +10,11 @@ node_modules/
 .cache/
 dist/
 build/
+.vercel
 
 .env
 .env.local
+.env*.local
 
 assets/telegram-cloud-document-*
 
