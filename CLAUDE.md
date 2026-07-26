@@ -20,8 +20,8 @@ There is no build step and no `package.json`. Design explorations live in `conce
 ## Architecture conventions
 
 - Keep the site static: prefer editing HTML/CSS/JS at the root rather than introducing a framework.
-- Layout sections are anchor-linked from the top nav by `id` (e.g. `#work`, `#about`, `#work-projects`, `#awards`). When adding a section, wire up both the section `id` and the matching `<a href="#...">` in `.nav-links`.
-- Design tokens and layout primitives live in `styles.css` (`:root` variables, `.btn`, `.cell`, grid layout). Reuse existing classes before inventing new ones.
+- Layout sections are anchor-linked from the top nav by `id` (e.g. `#work`, `#about`, `#work-projects`, `#contact`). When adding a section, wire up both the section `id` and the matching `<a href="#...">` in `.nav-links`.
+- Design tokens and layout primitives live in `styles.css` (`:root` variables, `.btn`, `.shell`, section layout). Reuse existing classes before inventing new ones.
 - Absolute asset paths in `404.html` use leading `/` so they resolve from any URL depth on Vercel.
 
 ## Deploy notes

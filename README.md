@@ -12,7 +12,7 @@ Static HTML with external CSS and a small JS file. No build step, no framework, 
 .
 ├── index.html          # main page
 ├── styles.css          # site styles
-├── script.js           # light interaction (magnetic CTA)
+├── script.js           # scroll reveal + Seoul clock
 ├── 404.html            # custom not-found page
 ├── robots.txt
 ├── sitemap.xml

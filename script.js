@@ -14,40 +14,34 @@
       });
       var parts = fmt.format(new Date()).split(':');
       var el = document.getElementById('clock');
-      if (el) el.innerHTML = parts[0] + '<span class="sep">:</span>' + parts[1];
+      if (el) el.textContent = parts[0] + ':' + parts[1] + ' KST';
     } catch (e) {}
   }
   tick();
   setInterval(tick, 1000 * 30);
 
-  // ---------- Staggered reveal on scroll ----------
-  var revealables = document.querySelectorAll('.tile, .section-head');
+  // ---------- Scroll reveal ----------
+  var revealables = document.querySelectorAll('.reveal');
   if (reduce) {
-    revealables.forEach(function (t) { t.classList.add('in'); });
+    revealables.forEach(function (el) { el.classList.add('active'); });
   } else if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
-      var visible = entries.filter(function (e) { return e.isIntersecting; });
-      visible.sort(function (a, b) {
-        return a.target.getBoundingClientRect().top - b.target.getBoundingClientRect().top;
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('active');
+        io.unobserve(entry.target);
       });
-      visible.forEach(function (e, i) {
-        var t = e.target;
-        setTimeout(function () { t.classList.add('in'); }, i * 40);
-        io.unobserve(t);
-      });
-    }, { threshold: 0, rootMargin: '300px 0px 300px 0px' });
-    revealables.forEach(function (t) { io.observe(t); });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealables.forEach(function (el) { io.observe(el); });
   } else {
-    revealables.forEach(function (t) { t.classList.add('in'); });
+    revealables.forEach(function (el) { el.classList.add('active'); });
   }
 
-  // Failsafe: ensure every tile is visible within ~1s of page load,
-  // even if the observer is delayed (e.g. heavy fonts, headless screenshots).
   window.addEventListener('load', function () {
     setTimeout(function () {
-      document.querySelectorAll('.tile:not(.in), .section-head:not(.in)')
-        .forEach(function (t) { t.classList.add('in'); });
+      document.querySelectorAll('.reveal:not(.active)').forEach(function (el) {
+        el.classList.add('active');
+      });
     }, 900);
   });
-
 })();

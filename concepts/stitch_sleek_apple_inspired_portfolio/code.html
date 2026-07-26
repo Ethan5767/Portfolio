@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kimtong Peng — AI Research &amp; Development</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#e0dfe4",
+                      "on-surface-variant": "#4c4546",
+                      "primary-container": "#1b1b1b",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed-dim": "#c6c6c6",
+                      "tertiary-fixed": "#e2e2e4",
+                      "surface-container-low": "#f3f3f3",
+                      "on-error-container": "#93000a",
+                      "secondary": "#5e5e63",
+                      "surface": "#f9f9f9",
+                      "surface-container-high": "#e8e8e8",
+                      "on-tertiary-fixed": "#1a1c1d",
+                      "live-green": "#28CD41",
+                      "surface-container": "#eeeeee",
+                      "on-primary-fixed": "#1b1b1b",
+                      "surface-variant": "#e2e2e2",
+                      "capybara-gold": "#A67C52",
+                      "on-primary-fixed-variant": "#474747",
+                      "tertiary": "#000000",
+                      "on-secondary-container": "#626267",
+                      "on-secondary-fixed-variant": "#46464b",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed-dim": "#c6c6c8",
+                      "on-tertiary-container": "#838486",
+                      "on-secondary-fixed": "#1a1b1f",
+                      "outline": "#7e7576",
+                      "outline-variant": "#cfc4c5",
+                      "error": "#ba1a1a",
+                      "surface-dim": "#dadada",
+                      "surface-container-highest": "#e2e2e2",
+                      "inverse-on-surface": "#f1f1f1",
+                      "on-error": "#ffffff",
+                      "surface-bright": "#f9f9f9",
+                      "inverse-surface": "#303030",
+                      "primary": "#000000",
+                      "tertiary-container": "#1a1c1d",
+                      "on-surface": "#1b1b1b",
+                      "inverse-primary": "#c6c6c6",
+                      "background": "#f9f9f9",
+                      "secondary-fixed-dim": "#c7c6cb",
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#848484",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-tint": "#5e5e5e",
+                      "secondary-fixed": "#e3e2e7",
+                      "surface-gray": "#FBFBFB",
+                      "on-tertiary-fixed-variant": "#454749",
+                      "primary-fixed": "#e2e2e2",
+                      "on-background": "#1b1b1b"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "element-gap": "16px",
+                      "margin-page": "64px",
+                      "margin-mobile": "24px",
+                      "section-gap": "160px",
+                      "container-max": "1200px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "metadata-sm": ["Inter"],
+                      "label-mono": ["JetBrains Mono"],
+                      "display-xl": ["Inter"],
+                      "body-italic": ["Inter"],
+                      "display-xl-mobile": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "metadata-sm": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                      "label-mono": ["13px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "display-xl": ["80px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-italic": ["17px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "display-xl-mobile": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["17px", {"lineHeight": "1.5", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f9f9f9;
+            color: #1b1b1b;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .squircle {
+            border-radius: 1.5rem;
+        }
+        .apple-shadow {
+            box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.04);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="selection:bg-primary selection:text-on-primary">
+<!-- Top Navigation Bar -->
+<nav class="fixed w-full top-0 z-50 bg-surface/70 backdrop-blur-xl border-b border-surface-container-highest">
+<div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-page max-w-container-max mx-auto">
+<a class="font-display-xl text-body-md tracking-tight font-bold text-primary" href="#">
+                Kimtong Peng
+            </a>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-body-md text-body-md font-semibold text-primary border-b border-primary pb-1" href="#work">Work</a>
+<a class="font-body-md text-body-md font-medium text-secondary hover:text-primary transition-colors" href="#about">About</a>
+<a class="font-body-md text-body-md font-medium text-secondary hover:text-primary transition-colors" href="#engineering">Engineering</a>
+<a class="font-body-md text-body-md font-medium text-secondary hover:text-primary transition-colors" href="#contact">Contact</a>
+</div>
+<a class="font-label-mono text-body-md font-medium text-primary transition-transform scale-95 active:scale-100" href="#contact">
+                [ Connect → ]
+            </a>
+</div>
+</nav>
+<main class="pt-16">
+<!-- Section 01: Hero -->
+<section class="min-h-screen flex items-center px-margin-mobile md:px-margin-page max-w-container-max mx-auto py-section-gap">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center w-full">
+<div class="lg:col-span-7 reveal active">
+<div class="flex items-center gap-2 mb-6">
+<span class="inline-block w-2 h-2 rounded-full bg-live-green animate-pulse"></span>
+<span class="font-label-mono text-metadata-sm text-secondary uppercase tracking-widest">Available for Innovation</span>
+</div>
+<h1 class="font-display-xl text-display-xl-mobile md:text-display-xl mb-8">
+                        AI Research <br/> <span class="text-secondary">&amp; Development.</span>
+</h1>
+<p class="font-body-md text-body-md text-secondary max-w-xl mb-10 leading-relaxed italic">
+                        Designing the "Kinetic Silence" — where high-precision engineering meets the fluid playfulness of artificial intelligence.
+                    </p>
+<div class="flex gap-6 items-center">
+<a class="px-8 py-4 bg-primary text-on-primary rounded-lg font-body-md font-medium hover:opacity-90 transition-opacity" href="#work">
+                            View Selected Work
+                        </a>
+<a class="group flex items-center gap-2 font-body-md font-medium text-primary" href="#about">
+                            The Philosophy <span class="group-hover:translate-x-1 transition-transform">→</span>
+</a>
+</div>
+</div>
+<div class="lg:col-span-5 relative mt-12 lg:mt-0 reveal active" style="transition-delay: 200ms;">
+<div class="aspect-[4/5] squircle overflow-hidden apple-shadow bg-surface-container">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida/AP1WRLtJNFbvEcIOO3G-R0Bn_-Xn3gpkjYrnboWJeGBaxChZFbvq4TlLh-8zWu1lF06Yr0BiaC41nsdYlHs_mbYkMP099ioqlUNSP_kB8TpKC9uoppLIWSbdyLI6Spjbxo0dRdqsYEmfKW-3ajtb2yZFqvGpS52n4_lcN8ooxHyPiUJqt2uUwEwDFbuMCPSzWQ8mBPqTNjDBYR-weNsgvtXv6EN1GX_a_S3ds0ytOLmrWvz9q0wn7VlOa-c"/>
+</div>
+<div class="absolute -bottom-6 -right-6 p-6 bg-surface-container-lowest squircle apple-shadow border border-surface-container-highest hidden md:block">
+<p class="font-label-mono text-metadata-sm text-primary mb-1">§ CURRENT_LOC</p>
+<p class="font-body-md text-body-md font-semibold">Seoul, South Korea</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 02: Technical Roots -->
+<section class="py-section-gap px-margin-mobile md:px-margin-page max-w-container-max mx-auto" id="engineering">
+<div class="flex items-baseline gap-4 mb-16 reveal">
+<span class="font-label-mono text-label-mono text-primary">§ 01</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg">Technical Roots</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter reveal" style="transition-delay: 100ms;">
+<!-- Metric 01 -->
+<div class="p-10 bg-surface-gray squircle border border-surface-container-highest hover:border-primary transition-colors duration-500">
+<span class="material-symbols-outlined text-primary mb-4" style="font-size: 32px;">terminal</span>
+<h3 class="font-display-xl text-headline-lg mb-2">2.4</h3>
+<p class="font-label-mono text-metadata-sm text-secondary uppercase">Years @ NeWwave</p>
+<div class="mt-6 h-1 w-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary w-3/4"></div>
+</div>
+</div>
+<!-- Metric 02 -->
+<div class="p-10 bg-surface-gray squircle border border-surface-container-highest hover:border-primary transition-colors duration-500">
+<span class="material-symbols-outlined text-primary mb-4" style="font-size: 32px;">language</span>
+<h3 class="font-display-xl text-headline-lg mb-2">03</h3>
+<p class="font-label-mono text-metadata-sm text-secondary uppercase">Native/Fluent Languages</p>
+<div class="mt-6 h-1 w-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary w-full"></div>
+</div>
+</div>
+<!-- Metric 03 -->
+<div class="p-10 bg-surface-gray squircle border border-surface-container-highest hover:border-primary transition-colors duration-500">
+<span class="material-symbols-outlined text-primary mb-4" style="font-size: 32px;">school</span>
+<h3 class="font-display-xl text-headline-lg mb-2">'23</h3>
+<p class="font-label-mono text-metadata-sm text-secondary uppercase">SKKU Alumnus</p>
+<div class="mt-6 h-1 w-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary w-1/2"></div>
+</div>
+</div>
+</div>
+<!-- Expertise Stack -->
+<div class="mt-gutter grid grid-cols-1 lg:grid-cols-12 gap-gutter reveal" style="transition-delay: 200ms;">
+<div class="lg:col-span-4 p-10 bg-primary text-on-primary squircle">
+<h4 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-6">Expertise Stack</h4>
+<ul class="space-y-4">
+<li class="flex items-center gap-3 font-body-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            Deep Learning &amp; RAG
+                        </li>
+<li class="flex items-center gap-3 font-body-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            Automation Systems
+                        </li>
+<li class="flex items-center gap-3 font-body-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            Full-stack Architecture
+                        </li>
+</ul>
+</div>
+<div class="lg:col-span-8 p-10 bg-surface-container-low squircle flex items-center justify-center border border-surface-container-highest">
+<p class="font-body-italic text-body-md text-secondary text-center max-w-md leading-relaxed">
+                        "Engineering is not just about solving problems, but about crafting systems that breathe with the rhythm of the user."
+                    </p>
+</div>
+</div>
+</section>
+<!-- Section 03: Selected Work -->
+<section class="py-section-gap bg-surface-container-lowest" id="work">
+<div class="px-margin-mobile md:px-margin-page max-w-container-max mx-auto">
+<div class="flex items-baseline gap-4 mb-20 reveal">
+<span class="font-label-mono text-label-mono text-primary">§ 02</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg">Selected Work</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Project 01: RE:AI -->
+<div class="group reveal">
+<div class="aspect-video bg-[#F5F5F7] squircle overflow-hidden mb-6 relative">
+<img class="w-full h-full object-cover mix-blend-multiply transition-transform duration-700 group-hover:scale-105" data-alt="A minimalist UI interface for a flagship AI enterprise resource planning system. The design features a clean white dashboard with subtle gray panels, refined data visualizations in muted blues and blacks, and elegant typography. The atmosphere is professional, clinical, and highly sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHSVWG4MKK54iW1n3wYRHNAjLMbhUkQYfH_fDVkneYqOGdFTsP73cSkVA8got0Ds-HqRE79z0wz5CIaOtATpr2jVoYb2idkZmRL1ZWzWatfs6dfHRxLA38HS0Zs1QHoX_kvPWafdN2kABSyisULlsgMZVJZSgZohYdfrlMzUUDQy6PINfT9GutGqelwYGII_zUTC0G6mvQS3c1CYB9vpkh-bl1TAFfoarf0yL0N41E0VFG1gsGlkxYj2AUqVUMSLx2xd83yAoh"/>
+<div class="absolute top-6 left-6 flex gap-2">
+<span class="px-3 py-1 bg-primary/10 text-primary font-label-mono text-[10px] rounded-full uppercase tracking-tighter">Flagship</span>
+<span class="px-3 py-1 bg-live-green/10 text-live-green font-label-mono text-[10px] rounded-full uppercase tracking-tighter flex items-center gap-1">
+<span class="w-1 h-1 rounded-full bg-live-green"></span> Live
+                                </span>
+</div>
+</div>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-2">RE:AI — Enterprise AI</h3>
+<p class="font-body-md text-body-md text-secondary mb-4">A high-precision ERP ecosystem bridging fragmented workflows with generative intelligence.</p>
+<div class="flex gap-4">
+<span class="font-label-mono text-metadata-sm text-primary">Architecture</span>
+<span class="text-secondary opacity-30">·</span>
+<span class="font-label-mono text-metadata-sm text-primary">LLM Ops</span>
+</div>
+</div>
+<!-- Project 02: Lee Serie -->
+<div class="group reveal" style="transition-delay: 150ms;">
+<div class="aspect-video bg-[#F5F5F7] squircle overflow-hidden mb-6 relative">
+<img class="w-full h-full object-cover mix-blend-multiply transition-transform duration-700 group-hover:scale-105" data-alt="A high-end luxury e-commerce website layout displayed on a sleek digital screen. The interface features large high-fashion imagery, generous whitespace, and a minimalist black-and-white color palette. The aesthetic is inspired by Apple's digital design language, emphasizing elegance and digital craft." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBsaHBktgsVFkQiqD6yPfmSeGeVwcUFCXOH2zH0AojtDZguzDCl_1uRkK0lqhZRj3EXO_VzDNsP0szeke6w-OKgBnnc-XrCYdnnOY0CyMjDGdj5PItQm4o2EWv0a8agWNI93m3O4l_6733jD6vmuzP4XQkHY5BvIljGhKLGS4K7UZTEMwkR3ft9m0kny-XUuAupwxJhmyiHsVWo-bD6aHszaMH1nUrb4OTNlCZO0epYM0r6X6RMta2gnNBds7ykl3rC3Fgjx5F"/>
+</div>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-2">Lee Serie</h3>
+<p class="font-body-md text-body-md text-secondary mb-4">Sophisticated E-commerce engine designed for high-conversion performance and aesthetic purity.</p>
+<div class="flex gap-4">
+<span class="font-label-mono text-metadata-sm text-primary">Web Engine</span>
+<span class="text-secondary opacity-30">·</span>
+<span class="font-label-mono text-metadata-sm text-primary">UI/UX</span>
+</div>
+</div>
+<!-- Project 03: RAG Serey -->
+<div class="group reveal" style="transition-delay: 100ms;">
+<div class="aspect-video bg-[#F5F5F7] squircle overflow-hidden mb-6 relative">
+<img class="w-full h-full object-cover mix-blend-multiply transition-transform duration-700 group-hover:scale-105" data-alt="A conceptual 3D rendering of information nodes connected by glowing ethereal lines. The lighting is soft and moody with deep shadows and bright white highlights. The style represents complex retrieval-augmented generation AI technology in a visually poetic and minimalist way." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs20n_oISIfdNwcJBzY8uT5m78lg3aemLrBtYC9Cms10HQZLMKn9Y7BPDtydWX48ahnttokbde_qXuxrd2rHjIsC3fTTZ2WcfXrwvfpulyugYryjy-v6sYOVlzstREBBVRnAq_qo-DecELxD_PrrJI3sJ9LirUYi10FzPmmivHb5LvuhI2Q16-6v64hOTqgJ33c9boFv3xIfEXB78y8hLyb6y5lMDF1_TIdExgpYFQWiSvtLqryX8XJyD_Y2yuHavTNxCVZqMX"/>
+</div>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-2">RAG Serey / Tenbox</h3>
+<p class="font-body-md text-body-md text-secondary mb-4">Knowledge-retrieval systems utilizing vector databases for semantic document orchestration.</p>
+<div class="flex gap-4">
+<span class="font-label-mono text-metadata-sm text-primary">AI Research</span>
+<span class="text-secondary opacity-30">·</span>
+<span class="font-label-mono text-metadata-sm text-primary">Python</span>
+</div>
+</div>
+<!-- Project 04: Future Vision -->
+<div class="group reveal flex flex-col justify-center p-12 bg-surface-container squircle border-2 border-dashed border-surface-container-highest" style="transition-delay: 250ms;">
+<div class="text-center">
+<span class="material-symbols-outlined text-secondary opacity-40 mb-4" style="font-size: 48px;">blur_on</span>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-2 opacity-40">More Loading...</h3>
+<p class="font-body-md text-body-md text-secondary max-w-xs mx-auto">Collaborating on the next wave of generative systems.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 04: About / Philosophy -->
+<section class="py-section-gap px-margin-mobile md:px-margin-page max-w-container-max mx-auto" id="about">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<div class="lg:col-span-5 reveal">
+<div class="flex items-baseline gap-4 mb-8">
+<span class="font-label-mono text-label-mono text-primary">§ 03</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg">Philosophy</h2>
+</div>
+<div class="mb-12 relative">
+<div class="aspect-square bg-surface-container squircle overflow-hidden border border-surface-container-highest apple-shadow">
+<img class="w-full h-full object-cover scale-110" data-alt="A portrait-style photo of a cute capybara sitting calmly by a tranquil pond. The lighting is golden hour, soft and warm. The capybara is presented in a cinematic, minimalist framing, emphasizing its legendary chill and peaceful nature. The background is slightly blurred greenery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB12xfXKm_NP02nQGOxDrkE_cuD2tPsvMq65GMgjHH4eW7e1sv5oNuHevE-DVUBxQlP62jGMvPb53C4JBL14bChcLz6wvhO88OaVv0uclt2I4mtqAjhMyEY0bnB_y_894vZmkeK6XyXj2gsiiBGJ1BXJrHHdVPtDIgOpUeVkOYFmDkBJ5FEp2Qg-AM0ckuYTJzdTeSYd8YubmXkBx5EmO7dWX8TzuJ-PNKpL0LAEYFvS8vLQoj3gak1vCIpOGfK8oaXqE3PrK4s"/>
+</div>
+<div class="absolute -bottom-4 -right-4 bg-primary text-on-primary font-label-mono text-metadata-sm px-4 py-2 squircle">
+                            ( · ◡ · ) Nearby
+                        </div>
+</div>
+<p class="font-headline-lg-mobile text-headline-lg-mobile md:text-headline-lg leading-tight mb-6">
+                        One capybara, always nearby.
+                    </p>
+<p class="font-body-md text-body-md text-secondary leading-relaxed mb-8">
+                        My approach to engineering mirrors the spirit of the capybara: peaceful, adaptable, and surprisingly efficient. I believe that complexity should be hidden behind a veil of calm usability.
+                    </p>
+</div>
+<div class="lg:col-span-6 lg:col-start-7 flex flex-col justify-center reveal" style="transition-delay: 200ms;">
+<h3 class="font-label-mono text-metadata-sm text-secondary uppercase tracking-[0.2em] mb-12">Education Journey</h3>
+<div class="space-y-12 relative">
+<!-- Timeline Line -->
+<div class="absolute left-[7px] top-2 bottom-2 w-[1px] bg-surface-container-highest"></div>
+<!-- Event 01 -->
+<div class="relative pl-10">
+<div class="absolute left-0 top-1.5 w-4 h-4 rounded-full border-2 border-primary bg-background"></div>
+<h4 class="font-body-md font-bold text-primary mb-1">Sungkyunkwan University (SKKU)</h4>
+<p class="font-label-mono text-metadata-sm text-secondary mb-2">2018 — 2023</p>
+<p class="font-body-md text-metadata-sm text-on-surface-variant">Global Leadership &amp; Software Convergence. Seoul Campus.</p>
+</div>
+<!-- Event 02 -->
+<div class="relative pl-10">
+<div class="absolute left-0 top-1.5 w-4 h-4 rounded-full border-2 border-surface-container-highest bg-background"></div>
+<h4 class="font-body-md font-bold text-primary mb-1">Daegu High School</h4>
+<p class="font-label-mono text-metadata-sm text-secondary mb-2">2015 — 2018</p>
+<p class="font-body-md text-metadata-sm text-on-surface-variant">Foundation of technical curiosity and linguistic exploration.</p>
+</div>
+<!-- Event 03 -->
+<div class="relative pl-10">
+<div class="absolute left-0 top-1.5 w-4 h-4 rounded-full border-2 border-surface-container-highest bg-background"></div>
+<h4 class="font-body-md font-bold text-primary mb-1">BELTEI International</h4>
+<p class="font-label-mono text-metadata-sm text-secondary mb-2">Early Years</p>
+<p class="font-body-md text-metadata-sm text-on-surface-variant">Multilingual environment and initial logic training.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 05: Contact -->
+<section class="py-section-gap bg-primary text-on-primary" id="contact">
+<div class="px-margin-mobile md:px-margin-page max-w-container-max mx-auto text-center reveal">
+<span class="font-label-mono text-metadata-sm uppercase tracking-[0.3em] opacity-60 mb-8 block">Inquiry</span>
+<h2 class="font-display-xl text-display-xl-mobile md:text-display-xl mb-12">Let's build the <br/> <span class="italic font-light opacity-80">unimagined.</span></h2>
+<div class="flex flex-col md:flex-row gap-gutter justify-center items-center">
+<a class="font-display-xl text-headline-lg-mobile md:text-headline-lg hover:underline underline-offset-8 decoration-1" href="mailto:hello@kimtongpeng.com">
+                        hello@kimtong.peng
+                    </a>
+<span class="hidden md:inline font-display-xl text-headline-lg opacity-20">/</span>
+<a class="font-label-mono text-body-md bg-white/10 hover:bg-white/20 px-8 py-4 squircle transition-all" href="#">
+                        [ Book a Discovery Call ]
+                    </a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-section-gap bg-background border-t border-surface-container-highest">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-page max-w-container-max mx-auto gap-gutter">
+<div class="flex flex-col items-center md:items-start gap-4">
+<p class="font-label-mono text-metadata-sm text-primary">Kimtong Peng</p>
+<p class="font-metadata-sm text-metadata-sm text-secondary">
+                    © 2024 Kimtong Peng · Crafted with ( · ◡ · )
+                </p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-metadata-sm text-metadata-sm text-secondary hover:text-primary underline decoration-1 underline-offset-4 transition-all duration-200" href="#">LinkedIn</a>
+<a class="font-metadata-sm text-metadata-sm text-secondary hover:text-primary underline decoration-1 underline-offset-4 transition-all duration-200" href="#">GitHub</a>
+<a class="font-metadata-sm text-metadata-sm text-secondary hover:text-primary underline decoration-1 underline-offset-4 transition-all duration-200" href="#">ResearchGate</a>
+<a class="font-metadata-sm text-metadata-sm text-secondary hover:text-primary underline decoration-1 underline-offset-4 transition-all duration-200" href="#">Privacy</a>
+</div>
+</div>
+</footer>
+<!-- Micro-interactions Script -->
+<script>
+        // Reveal elements on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Smooth reveal for images
+        window.addEventListener('load', () => {
+            document.querySelectorAll('img').forEach(img => {
+                img.classList.add('opacity-100');
+            });
+        });
+
+        // Simple magnetic button effect placeholder
+        const buttons = document.querySelectorAll('.squircle');
+        buttons.forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                btn.style.setProperty('--x', `${x}px`);
+                btn.style.setProperty('--y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>
