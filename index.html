@@ -35,10 +35,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" href="assets/profile-cutout.png" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Intro gate: show the capybara intro once per session, unless reduced motion -->
+  <script>try{if(!sessionStorage.getItem('kp-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('show-intro')}catch(e){}</script>
 
   <script type="application/ld+json">
   {
@@ -90,6 +92,58 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
+<!-- Capybara coding intro (shown once per session; see .show-intro gate in <head>) -->
+<div id="intro" aria-hidden="true">
+  <div class="intro-stage">
+    <svg class="intro-svg" viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+      <!-- capybara -->
+      <g class="intro-capy">
+        <circle class="capy-fur" cx="152" cy="112" r="17"/>
+        <circle class="capy-fur" cx="268" cy="112" r="17"/>
+        <circle cx="155" cy="116" r="7" fill="#a87848"/>
+        <circle cx="265" cy="116" r="7" fill="#a87848"/>
+        <path class="capy-fur" d="M112 240 C112 150 146 104 210 104 C274 104 308 150 308 240 Z"/>
+        <g class="capy-eye">
+          <circle cx="168" cy="158" r="7" fill="#33231a"/>
+          <circle cx="171" cy="155" r="2.4" fill="#fff"/>
+        </g>
+        <g class="capy-eye">
+          <circle cx="252" cy="158" r="7" fill="#33231a"/>
+          <circle cx="255" cy="155" r="2.4" fill="#fff"/>
+        </g>
+        <ellipse cx="210" cy="196" rx="40" ry="32" fill="#a87848" stroke="#6b4423" stroke-width="5"/>
+        <ellipse cx="197" cy="186" rx="4.5" ry="6" fill="#33231a" transform="rotate(-15 197 186)"/>
+        <ellipse cx="223" cy="186" rx="4.5" ry="6" fill="#33231a" transform="rotate(15 223 186)"/>
+        <path d="M201 208 q9 8 18 0" fill="none" stroke="#33231a" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <!-- laptop -->
+      <rect x="118" y="218" width="184" height="104" rx="10" fill="#2b2b2e" stroke="#1b1b1b" stroke-width="4"/>
+      <rect x="130" y="230" width="160" height="80" rx="5" fill="#161618"/>
+      <g class="intro-code">
+        <rect class="code-line" style="--i:0" x="138" y="240" width="62" height="6" rx="3" fill="#c586c0"/>
+        <rect class="code-line" style="--i:1" x="150" y="254" width="84" height="6" rx="3" fill="#569cd6"/>
+        <rect class="code-line" style="--i:2" x="150" y="268" width="58" height="6" rx="3" fill="#6a9955"/>
+        <rect class="code-line" style="--i:3" x="162" y="282" width="72" height="6" rx="3" fill="#ce9178"/>
+        <rect class="code-line" style="--i:4" x="138" y="296" width="42" height="6" rx="3" fill="#9cdcfe"/>
+        <rect class="code-cursor" x="186" y="294" width="5" height="9"/>
+      </g>
+      <rect x="100" y="322" width="220" height="9" rx="4.5" fill="#3c3c3f" stroke="#1b1b1b" stroke-width="3"/>
+      <!-- paws over the screen -->
+      <g class="intro-paw">
+        <rect class="capy-fur" x="138" y="208" width="34" height="20" rx="10"/>
+        <path d="M148 211 v9 M158 211 v9" fill="none" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g class="intro-paw paw-r">
+        <rect class="capy-fur" x="248" y="208" width="34" height="20" rx="10"/>
+        <path d="M258 211 v9 M268 211 v9" fill="none" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <line x1="56" y1="331" x2="364" y2="331" stroke="#e2e2e2" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <p class="mono-label intro-caption">§ LOADING_VIBES…</p>
+  </div>
+  <p class="mono-label intro-skip">Click to skip</p>
+</div>
+
 <nav class="nav" aria-label="Primary">
   <div class="nav-inner">
     <a class="nav-mark" href="#">Kimtong Peng</a>
@@ -126,7 +180,54 @@
       </div>
       <div class="hero-media reveal" style="transition-delay: 120ms">
         <div class="portrait-frame">
-          <img src="assets/profile-cutout.png" alt="Kimtong Peng wearing sunglasses, holding a capybara plush" width="536" height="920">
+          <svg class="hero-anim" viewBox="64 123 336 242" role="img"
+               aria-label="Animated cartoon of Kimtong, in sunglasses, coding at his desk while a capybara sits beside the monitor">
+            <g>
+              <image href="assets/hero-coding.png" x="0" y="115" width="480" height="250"/>
+              <!-- overlays in image-pixel space (1024x533 → viewBox) -->
+              <g transform="translate(0 115) scale(0.46875)">
+                <!-- animated code panel (covers the static bars baked into the image) -->
+                <rect x="478" y="120" width="150" height="104" fill="#ffffff"/>
+                <text x="484" y="144" font-family="'Geist Mono', ui-monospace, monospace" font-size="22" fill="#203050">{</text>
+                <text x="600" y="222" font-family="'Geist Mono', ui-monospace, monospace" font-size="22" fill="#203050">}</text>
+                <g class="cl cl1"><rect x="496" y="130" width="56" height="6" rx="3" fill="#507090"/><rect x="556" y="130" width="24" height="6" rx="3" fill="#d04050"/></g>
+                <g class="cl cl2"><rect x="508" y="143" width="64" height="6" rx="3" fill="#6080a0"/></g>
+                <g class="cl cl3"><rect x="508" y="156" width="26" height="6" rx="3" fill="#d04050"/><rect x="538" y="156" width="48" height="6" rx="3" fill="#507090"/></g>
+                <g class="cl cl4"><rect x="520" y="169" width="52" height="6" rx="3" fill="#507090"/><rect x="576" y="169" width="28" height="6" rx="3" fill="#6080a0"/></g>
+                <g class="cl cl5"><rect x="508" y="182" width="66" height="6" rx="3" fill="#507090"/></g>
+                <g class="cl cl6"><rect x="520" y="195" width="24" height="6" rx="3" fill="#d04050"/><rect x="548" y="195" width="38" height="6" rx="3" fill="#6080a0"/></g>
+                <g class="cl cl7"><rect x="496" y="208" width="48" height="6" rx="3" fill="#507090"/></g>
+                <rect class="hero-cursor" x="550" y="206" width="5" height="10" fill="#203050"/>
+                <!-- forearm copy that presses down slightly (pivots at the sleeve) -->
+                <clipPath id="arm-clip"><rect x="448" y="236" width="162" height="58"/></clipPath>
+                <image class="arm-press" href="assets/hero-coding.png" width="1024" height="533" clip-path="url(#arm-clip)"/>
+              </g>
+              <!-- sitting capybara over the cactus (reuses intro capybara styling) -->
+              <g transform="translate(294.8 166.1) scale(0.26)">
+                <circle class="capy-fur" cx="152" cy="112" r="17"/>
+                <circle class="capy-fur" cx="268" cy="112" r="17"/>
+                <circle cx="155" cy="116" r="7" fill="#a87848"/>
+                <circle cx="265" cy="116" r="7" fill="#a87848"/>
+                <path class="capy-fur" d="M112 240 C112 150 146 104 210 104 C274 104 308 150 308 240 C308 292 274 312 210 312 C146 312 112 292 112 240 Z"/>
+                <g class="capy-eye">
+                  <circle cx="168" cy="158" r="7" fill="#33231a"/>
+                  <circle cx="171" cy="155" r="2.4" fill="#fff"/>
+                </g>
+                <g class="capy-eye">
+                  <circle cx="252" cy="158" r="7" fill="#33231a"/>
+                  <circle cx="255" cy="155" r="2.4" fill="#fff"/>
+                </g>
+                <ellipse cx="210" cy="196" rx="40" ry="32" fill="#a87848" stroke="#6b4423" stroke-width="5"/>
+                <ellipse cx="197" cy="186" rx="4.5" ry="6" fill="#33231a" transform="rotate(-15 197 186)"/>
+                <ellipse cx="223" cy="186" rx="4.5" ry="6" fill="#33231a" transform="rotate(15 223 186)"/>
+                <path d="M201 208 q9 8 18 0" fill="none" stroke="#33231a" stroke-width="4" stroke-linecap="round"/>
+                <rect class="capy-fur" x="146" y="270" width="34" height="20" rx="10"/>
+                <path d="M156 273 v9 M166 273 v9" fill="none" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/>
+                <rect class="capy-fur" x="240" y="270" width="34" height="20" rx="10"/>
+                <path d="M250 273 v9 M260 273 v9" fill="none" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
         </div>
         <div class="loc-card">
           <p class="mono-label">§ CURRENT_LOC</p>
@@ -147,14 +248,18 @@
 
       <div class="metrics reveal" style="transition-delay: 80ms">
         <article class="metric">
-          <p class="metric-num">2.4</p>
+          <p class="metric-num">1.4</p>
           <p class="mono-label">Years @ NeWwave</p>
-          <div class="meter" aria-hidden="true"><i style="width:75%"></i></div>
+          <p class="metric-role">AI Engineer</p>
         </article>
         <article class="metric">
           <p class="metric-num">03</p>
           <p class="mono-label">Languages spoken</p>
-          <div class="meter" aria-hidden="true"><i style="width:100%"></i></div>
+          <ul class="lang-flags" aria-label="Khmer, English, and Korean">
+            <li title="Khmer"><span aria-hidden="true">🇰🇭</span></li>
+            <li title="English"><span aria-hidden="true">🇺🇸</span></li>
+            <li title="Korean"><span aria-hidden="true">🇰🇷</span></li>
+          </ul>
         </article>
         <article class="metric">
           <p class="metric-num">'23</p>
@@ -210,26 +315,26 @@
 
         <article class="project reveal" style="transition-delay: 80ms">
           <div class="project-surface">
+            <div class="project-chips">
+              <span class="chip live"><span class="live-dot" aria-hidden="true"></span> Live</span>
+            </div>
             <p class="project-kicker mono-label">E-commerce</p>
             <h3>Lee Serie</h3>
             <p>Direct-to-consumer ecommerce for a Korean skincare label — storefront, cart, checkout, and content tooling in a quiet editorial frame.</p>
             <div class="project-tags">
-              <span>Web Engine</span>
-              <span aria-hidden="true">·</span>
-              <span>UI/UX</span>
+              <span>Web Development</span>
             </div>
+            <a class="project-link" href="https://www.leeserie.com/" target="_blank" rel="noopener noreferrer">View website <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>
 
         <article class="project reveal" style="transition-delay: 120ms">
           <div class="project-surface">
-            <p class="project-kicker mono-label">RAG · LLM</p>
-            <h3>RAG · Serey</h3>
-            <p>Retrieval-augmented generation for Serey, a decentralized social platform — contextual search, summarization, and AI-assisted replies.</p>
+            <p class="project-kicker mono-label">YOLO · Computer Vision</p>
+            <h3>Cigarette Detector</h3>
+            <p>Real-time cigarette detection with YOLO — trained end-to-end in Python, from dataset wrangling to inference.</p>
             <div class="project-tags">
-              <span>AI Research</span>
-              <span aria-hidden="true">·</span>
-              <span>Python</span>
+              <span>Computer Vision</span>
             </div>
           </div>
         </article>
@@ -240,19 +345,19 @@
             <h3>RAG · Tenbox</h3>
             <p>RAG layer for Tenbox, a B2B marketplace connecting restaurants with supermarkets — suppliers, products, and pricing across the wholesale catalog.</p>
             <div class="project-tags">
-              <span>AI Research</span>
-              <span aria-hidden="true">·</span>
-              <span>Python</span>
+              <span>Agentic AI</span>
             </div>
           </div>
         </article>
 
         <article class="project reveal" style="transition-delay: 120ms">
           <div class="project-surface">
-            <p class="project-kicker mono-label">YOLO · Computer Vision</p>
-            <h3>Cigarette Detector</h3>
-            <p>Real-time cigarette detection with YOLO — trained end-to-end in Python, from dataset wrangling to inference.</p>
-            <a class="project-link" href="https://github.com/Ethan5767/chhat-project" target="_blank" rel="noopener noreferrer">View on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+            <p class="project-kicker mono-label">RAG · LLM</p>
+            <h3>RAG · Serey</h3>
+            <p>Retrieval-augmented generation for Serey, a decentralized social platform — contextual search, summarization, and AI-assisted replies.</p>
+            <div class="project-tags">
+              <span>Agentic AI</span>
+            </div>
           </div>
         </article>
 
@@ -294,9 +399,47 @@
           <h2>Philosophy</h2>
         </header>
         <div class="capy-block">
-          <pre class="ascii" aria-hidden="true">    ( · ◡ · )
-   ʕ          ʔ
-    ‾‾‾‾‾‾‾‾</pre>
+          <svg class="capy-coding" viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g class="intro-capy">
+              <circle class="capy-fur" cx="152" cy="112" r="17"/>
+              <circle class="capy-fur" cx="268" cy="112" r="17"/>
+              <circle cx="155" cy="116" r="7" fill="#a87848"/>
+              <circle cx="265" cy="116" r="7" fill="#a87848"/>
+              <path class="capy-fur" d="M112 240 C112 150 146 104 210 104 C274 104 308 150 308 240 Z"/>
+              <g class="capy-eye">
+                <circle cx="168" cy="158" r="7" fill="#33231a"/>
+                <circle cx="171" cy="155" r="2.4" fill="#fff"/>
+              </g>
+              <g class="capy-eye">
+                <circle cx="252" cy="158" r="7" fill="#33231a"/>
+                <circle cx="255" cy="155" r="2.4" fill="#fff"/>
+              </g>
+              <ellipse cx="210" cy="196" rx="40" ry="32" fill="#a87848" stroke="#6b4423" stroke-width="5"/>
+              <ellipse cx="197" cy="186" rx="4.5" ry="6" fill="#33231a" transform="rotate(-15 197 186)"/>
+              <ellipse cx="223" cy="186" rx="4.5" ry="6" fill="#33231a" transform="rotate(15 223 186)"/>
+              <path d="M201 208 q9 8 18 0" fill="none" stroke="#33231a" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <rect x="118" y="218" width="184" height="104" rx="10" fill="#2b2b2e" stroke="#1b1b1b" stroke-width="4"/>
+            <rect x="130" y="230" width="160" height="80" rx="5" fill="#161618"/>
+            <g class="intro-code">
+              <rect class="code-line" style="--i:0" x="138" y="240" width="62" height="6" rx="3" fill="#c586c0"/>
+              <rect class="code-line" style="--i:1" x="150" y="254" width="84" height="6" rx="3" fill="#569cd6"/>
+              <rect class="code-line" style="--i:2" x="150" y="268" width="58" height="6" rx="3" fill="#6a9955"/>
+              <rect class="code-line" style="--i:3" x="162" y="282" width="72" height="6" rx="3" fill="#ce9178"/>
+              <rect class="code-line" style="--i:4" x="138" y="296" width="42" height="6" rx="3" fill="#9cdcfe"/>
+              <rect class="code-cursor" x="186" y="294" width="5" height="9"/>
+            </g>
+            <rect x="100" y="322" width="220" height="9" rx="4.5" fill="#3c3c3f" stroke="#1b1b1b" stroke-width="3"/>
+            <g class="intro-paw">
+              <rect class="capy-fur" x="138" y="208" width="34" height="20" rx="10"/>
+              <path d="M148 211 v9 M158 211 v9" fill="none" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g class="intro-paw paw-r">
+              <rect class="capy-fur" x="248" y="208" width="34" height="20" rx="10"/>
+              <path d="M258 211 v9 M268 211 v9" fill="none" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <line x1="56" y1="331" x2="364" y2="331" stroke="#e2e2e2" stroke-width="3" stroke-linecap="round"/>
+          </svg>
           <p class="capy-line">One capybara, always nearby.</p>
           <p class="about-body">
             My approach to engineering mirrors the spirit of the capybara: peaceful, adaptable, and surprisingly efficient. Complexity belongs behind a veil of calm usability — three cultures, three disciplines, one co-pilot.

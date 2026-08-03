@@ -21,27 +21,58 @@
   setInterval(tick, 1000 * 30);
 
   // ---------- Scroll reveal ----------
-  var revealables = document.querySelectorAll('.reveal');
-  if (reduce) {
-    revealables.forEach(function (el) { el.classList.add('active'); });
-  } else if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('active');
-        io.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    revealables.forEach(function (el) { io.observe(el); });
-  } else {
-    revealables.forEach(function (el) { el.classList.add('active'); });
-  }
+  function initReveal() {
+    var revealables = document.querySelectorAll('.reveal');
+    if (reduce) {
+      revealables.forEach(function (el) { el.classList.add('active'); });
+    } else if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('active');
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealables.forEach(function (el) { io.observe(el); });
+    } else {
+      revealables.forEach(function (el) { el.classList.add('active'); });
+    }
 
-  window.addEventListener('load', function () {
+    // safety net: force-activate anything still hidden shortly after
     setTimeout(function () {
       document.querySelectorAll('.reveal:not(.active)').forEach(function (el) {
         el.classList.add('active');
       });
-    }, 900);
-  });
+    }, 1200);
+  }
+
+  // ---------- Capybara intro ----------
+  var root = document.documentElement;
+  var intro = document.getElementById('intro');
+  var introRunning = !!intro && root.classList.contains('show-intro') && !reduce;
+
+  function endIntro() {
+    if (!introRunning) return;
+    introRunning = false;
+    intro.classList.add('intro-exit');
+    setTimeout(function () {
+      root.classList.remove('show-intro');
+      initReveal();
+    }, 850);
+  }
+
+  if (introRunning) {
+    try { sessionStorage.setItem('kp-intro', '1'); } catch (e) {}
+    var introTimer = setTimeout(endIntro, 1700);
+    ['click', 'keydown', 'touchstart'].forEach(function (evt) {
+      window.addEventListener(evt, function skip() {
+        clearTimeout(introTimer);
+        window.removeEventListener(evt, skip);
+        endIntro();
+      }, { passive: true });
+    });
+  } else {
+    root.classList.remove('show-intro');
+    initReveal();
+  }
 })();

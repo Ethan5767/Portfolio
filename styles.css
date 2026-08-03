@@ -258,24 +258,40 @@ em { font-style: italic }
 
 .hero-media { position: relative }
 
-.portrait-frame {
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--surface-soft);
-  box-shadow: var(--shadow);
-}
+.portrait-frame { overflow: visible }
 
-.portrait-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  filter: grayscale(1);
-  transition: filter 0.7s ease;
-}
+/* ---- hero coding animation ---- */
+.hero-anim { width: 100%; height: auto; display: block }
 
-.portrait-frame:hover img { filter: grayscale(0) }
+.hero-anim .arm-press {
+  transform-box: fill-box;
+  transform-origin: 44.1% 50.3%;
+  animation: arm-press 0.9s ease-in-out infinite alternate;
+}
+@keyframes arm-press { to { transform: rotate(0.8deg) } }
+
+/* code lines: type in one by one, then backspace out one by one (6s cycle) */
+.hero-anim .cl {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: 6s linear infinite;
+}
+.hero-anim .cl1 { animation-name: cl1 }
+.hero-anim .cl2 { animation-name: cl2 }
+.hero-anim .cl3 { animation-name: cl3 }
+.hero-anim .cl4 { animation-name: cl4 }
+.hero-anim .cl5 { animation-name: cl5 }
+.hero-anim .cl6 { animation-name: cl6 }
+.hero-anim .cl7 { animation-name: cl7 }
+@keyframes cl1 { 0%, 4%  { transform: scaleX(0) } 8%, 60%  { transform: scaleX(1) } 64%, 100% { transform: scaleX(0) } }
+@keyframes cl2 { 0%, 12% { transform: scaleX(0) } 16%, 65% { transform: scaleX(1) } 69%, 100% { transform: scaleX(0) } }
+@keyframes cl3 { 0%, 20% { transform: scaleX(0) } 24%, 70% { transform: scaleX(1) } 74%, 100% { transform: scaleX(0) } }
+@keyframes cl4 { 0%, 28% { transform: scaleX(0) } 32%, 75% { transform: scaleX(1) } 79%, 100% { transform: scaleX(0) } }
+@keyframes cl5 { 0%, 36% { transform: scaleX(0) } 40%, 80% { transform: scaleX(1) } 84%, 100% { transform: scaleX(0) } }
+@keyframes cl6 { 0%, 44% { transform: scaleX(0) } 48%, 85% { transform: scaleX(1) } 89%, 100% { transform: scaleX(0) } }
+@keyframes cl7 { 0%, 52% { transform: scaleX(0) } 56%, 90% { transform: scaleX(1) } 94%, 100% { transform: scaleX(0) } }
+
+.hero-anim .hero-cursor { animation: cursor-blink 0.9s steps(1) infinite }
 
 .loc-card {
   display: none;
@@ -371,6 +387,32 @@ em { font-style: italic }
   display: block;
   height: 100%;
   background: var(--primary);
+}
+
+.metric-role {
+  margin-top: 24px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--secondary);
+}
+
+.lang-flags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lang-flags li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  line-height: 1;
 }
 
 .expertise-row {
@@ -556,6 +598,10 @@ em { font-style: italic }
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--primary);
+}
+
+.project-tags + .project-link {
+  margin-top: 16px;
 }
 
 .project-link .arrow {
@@ -821,15 +867,132 @@ em { font-style: italic }
 
 .notfound .btn.ghost:hover { color: var(--primary) }
 
+/* ---- capybara intro ---- */
+#intro { display: none }
+
+.show-intro { overflow: hidden }
+
+.show-intro #intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  transition: opacity 0.5s ease 0.25s;
+}
+
+#intro.intro-exit {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-stage {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  /* origin sits on the laptop screen so the exit zoom dives into it */
+  transform-origin: 50% 68%;
+  animation: intro-in 1.7s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+.intro-exit .intro-stage {
+  animation: intro-out 0.8s cubic-bezier(0.6, 0, 0.9, 0.4) forwards;
+}
+
+.intro-svg { width: min(72vw, 360px); height: auto }
+
+/* same capybara scene, embedded in the Philosophy card */
+.capy-coding {
+  width: min(100%, 220px);
+  height: auto;
+  margin-bottom: 24px;
+}
+
+.capy-fur {
+  fill: #c99b66;
+  stroke: #6b4423;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.intro-capy { animation: capy-bob 0.64s ease-in-out infinite alternate }
+
+.capy-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: capy-blink 3.4s infinite;
+}
+
+.intro-paw { animation: capy-type 0.32s ease-in-out infinite alternate }
+.paw-r { animation-delay: 0.16s }
+
+.code-line {
+  transform: scaleX(0);
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: code-type 0.3s var(--ease) forwards;
+  animation-delay: calc(0.25s + var(--i) * 0.22s);
+}
+
+.code-cursor {
+  fill: #f9f9f9;
+  animation: cursor-blink 0.9s steps(1) infinite;
+}
+
+.intro-caption { color: var(--capy) }
+
+.intro-skip {
+  position: absolute;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  opacity: 0.45;
+}
+
+@keyframes intro-in {
+  from { transform: scale(0.62) }
+  to   { transform: scale(1) }
+}
+
+@keyframes intro-out {
+  to { transform: scale(9) }
+}
+
+@keyframes capy-bob {
+  from { transform: translateY(0) }
+  to   { transform: translateY(2px) }
+}
+
+@keyframes capy-type {
+  from { transform: translateY(0) }
+  to   { transform: translateY(3px) }
+}
+
+@keyframes capy-blink {
+  0%, 91%, 100% { transform: scaleY(1) }
+  94%, 97%      { transform: scaleY(0.1) }
+}
+
+@keyframes code-type {
+  to { transform: scaleX(1) }
+}
+
+@keyframes cursor-blink {
+  50% { opacity: 0 }
+}
+
 /* ---- reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
+  #intro { display: none !important }
   .reveal {
     opacity: 1;
     transform: none;
     transition: none;
   }
   .live-dot { animation: none }
-  .portrait-frame img { transition: none }
+  .hero-anim * { animation: none !important }
   .project:hover .project-surface { transform: none }
 }
