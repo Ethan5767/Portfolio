@@ -263,13 +263,6 @@ em { font-style: italic }
 /* ---- hero coding animation ---- */
 .hero-anim { width: 100%; height: auto; display: block }
 
-.hero-anim .arm-press {
-  transform-box: fill-box;
-  transform-origin: 44.1% 50.3%;
-  animation: arm-press 0.9s ease-in-out infinite alternate;
-}
-@keyframes arm-press { to { transform: rotate(0.8deg) } }
-
 /* code lines: type in one by one, then backspace out one by one (6s cycle) */
 .hero-anim .cl {
   transform-box: fill-box;
@@ -813,13 +806,39 @@ em { font-style: italic }
 /* ---- reveal ---- */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal,
+.reveal-up {
+  transform: translateY(28px);
+}
+
+.reveal-left {
+  transform: translateX(-36px);
+}
+
+.reveal-right {
+  transform: translateX(36px);
+}
+
+.reveal-scale {
+  transform: translateY(20px) scale(0.94);
+}
+
+.reveal-soft {
+  transform: translateY(18px);
+  filter: blur(8px);
 }
 
 .reveal.active {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+  filter: blur(0);
 }
 
 /* ---- 404 ---- */
@@ -990,6 +1009,7 @@ em { font-style: italic }
   .reveal {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
   }
   .live-dot { animation: none }

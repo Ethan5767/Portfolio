@@ -25,25 +25,21 @@
     var revealables = document.querySelectorAll('.reveal');
     if (reduce) {
       revealables.forEach(function (el) { el.classList.add('active'); });
-    } else if ('IntersectionObserver' in window) {
+      return;
+    }
+
+    if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
           entry.target.classList.add('active');
           io.unobserve(entry.target);
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
       revealables.forEach(function (el) { io.observe(el); });
     } else {
       revealables.forEach(function (el) { el.classList.add('active'); });
     }
-
-    // safety net: force-activate anything still hidden shortly after
-    setTimeout(function () {
-      document.querySelectorAll('.reveal:not(.active)').forEach(function (el) {
-        el.classList.add('active');
-      });
-    }, 1200);
   }
 
   // ---------- Capybara intro ----------
