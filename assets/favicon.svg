@@ -1,11 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0A0A0F"/>
-  <text x="32" y="44"
-        font-family="Georgia, 'Times New Roman', serif"
-        font-style="italic"
-        font-size="38"
-        font-weight="400"
-        text-anchor="middle"
-        fill="#F5A623">KP</text>
-  <circle cx="51" cy="14" r="3" fill="#F5A623"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 86 220 232">
+  <!-- capybara head: same shapes as the site mascot, heavier strokes for 16px -->
+  <g fill="#c99b66" stroke="#4a2e17" stroke-width="12" stroke-linejoin="round">
+    <circle cx="150" cy="112" r="20"/>
+    <circle cx="270" cy="112" r="20"/>
+    <path d="M112 236 C112 148 146 104 210 104 C274 104 308 148 308 236 C308 290 274 308 210 308 C146 308 112 290 112 236 Z"/>
+  </g>
+  <circle cx="166" cy="170" r="12" fill="#2a1a10"/>
+  <circle cx="254" cy="170" r="12" fill="#2a1a10"/>
+  <ellipse cx="210" cy="232" rx="54" ry="42" fill="#a87848" stroke="#4a2e17" stroke-width="10"/>
+  <ellipse cx="192" cy="220" rx="8" ry="10" fill="#2a1a10" transform="rotate(-15 192 220)"/>
+  <ellipse cx="228" cy="220" rx="8" ry="10" fill="#2a1a10" transform="rotate(15 228 220)"/>
 </svg>
